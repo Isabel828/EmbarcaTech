@@ -26,9 +26,9 @@
 #define TEMPO_MENSAGEM 2000
 #define TAM_FILA 16
 
-#define WIFI_SSID "Luiz"
-#define WIFI_PASS "Luiz122@"
-#define MQTT_BROKER_IP "19.51.46.1"
+#define WIFI_SSID "SUA_REDE_WIFI"      // preencha localmente, não versione credenciais
+#define WIFI_PASS "SUA_SENHA_WIFI"
+#define MQTT_BROKER_IP "IP_DO_BROKER"
 #define MQTT_BROKER_PORT 1883
 #define TOPICO "pico/PING"
 #define INTERVALO_PING_MS 5000

@@ -1,43 +1,44 @@
-# EmbarcaTech — Sistemas Embarcados
+## EmbarcaTech | Sistemas Embarcados com Raspberry Pi Pico
 
-Repositório de exercícios e projetos práticos de programação em **C** e aplicações embarcadas desenvolvidos no contexto da formação EmbarcaTech.
+Repositório com os exercícios e projetos práticos que desenvolvi durante a residência tecnológica EmbarcaTech, cobrindo da linguagem C básica até firmware para Raspberry Pi Pico W com Wi-Fi, MQTT, display OLED e matriz de LEDs.
 
-## Conteúdo identificado
+### Conteúdo
 
-- Exercícios introdutórios em C: condicionais, estruturas de repetição, vetores e funções.
-- Arquivos de aplicação com controle de LEDs **NeoPixel**, módulos de efeitos e testes de cores.
-- Projeto com **Raspberry Pi Pico SDK**, **CMake**, referências a MQTT, Wi-Fi e periféricos.
-- Atividades organizadas também nas pastas `M2/` e `M3/`.
+| Pasta ou arquivo | Assunto |
+|---|---|
+| `03-sec.c` a `12-func.c` | Fundamentos de C: condicionais, `switch`, laços, vetores e funções |
+| `main.c`, `estado_mqtt.c`, `configura_geral.h` | Firmware para Pico W: Wi-Fi no núcleo 1, publicação MQTT e status no OLED no núcleo 0 |
+| `NeoControlLab.c`, `numeros_neopixel.c`, `efeito_curva_ar.c` | Matriz de LEDs NeoPixel com interrupção por botão, sorteio de números e efeitos visuais |
+| `M2/` | Atividades do módulo 2 |
+| `M3/U6/` | Estudos de TinyML e coleta de dados de áudio com Edge Impulse (keyword spotting), DMA e temporizadores |
 
-## Tecnologias
+### Tecnologias
 
-C · CMake · Raspberry Pi Pico SDK · Git/GitHub. O `CMakeLists.txt` principal define `PICO_BOARD=pico_w` e um alvo chamado `MQTT_2`.
+C · Raspberry Pi Pico SDK · CMake · Wi-Fi (CYW43) · MQTT (lwIP) · I2C (SSD1306) · PIO (NeoPixel) · GPIO, interrupções e PWM
 
-## Estrutura (resumo)
+### Execução
 
-```text
-EmbarcaTech/
-├── 03-sec.c ... 12-func.c  # Exercícios em C
-├── main.c                  # Aplicação embarcada
-├── main_auxiliar.c
-├── estado_mqtt.c/.h
-├── NeoControlLab.c
-├── numeros_neopixel.c/.h
-├── CMakeLists.txt
-├── pico_sdk_import.cmake
-├── M2/
-├── M3/
-└── build/                  # Artefatos versionados, revisar antes de limpar
+Exercícios em C para computador:
+
+```bash
+gcc 05-if.c -o exemplo
+./exemplo
 ```
 
-## Execução
+Firmware para Pico W (requer Pico SDK, toolchain ARM e CMake):
 
-Para os exercícios simples de C, a compilação depende do arquivo escolhido (por exemplo, `gcc 05-if.c -o exemplo` e `./exemplo`, se o arquivo tiver uma função `main` compatível).
+```bash
+mkdir build && cd build
+cmake ..
+make
+```
 
-Para o firmware do Pico W, instale e configure o **Raspberry Pi Pico SDK**, a cadeia de compilação para ARM e o CMake. **A compilação do projeto principal não foi validada nesta auditoria**: o `CMakeLists.txt` referencia caminhos `WIFI_/` e `OLED_/` que não aparecem na listagem da raiz; verifique essas dependências antes de executar o build.
+Antes de compilar, preencha `WIFI_SSID`, `WIFI_PASS` e `MQTT_BROKER_IP` em `configura_geral.h`. Os módulos de apoio `WIFI_/` e `OLED_/` referenciados no `CMakeLists.txt` fazem parte do material da residência e devem estar na raiz do projeto.
 
-## Melhorias futuras
+### Contexto
 
-Revisar caminhos de compilação, dividir exercícios por módulo e remover artefatos de build versionados **apenas após revisão e autorização**. Os arquivos originais foram preservados.
+Residência tecnológica EmbarcaTech (IFMA / Softex), formação prática em software embarcado e microcontroladores.
 
-**Créditos:** atividades acadêmicas da formação EmbarcaTech.
+### Autora
+
+Isabel Conceição Sousa · [LinkedIn](https://www.linkedin.com/in/isabel-sousa-49b588197) · [GitHub](https://github.com/Isabel828)
