@@ -2,6 +2,8 @@
 
 Repositório com os exercícios e projetos práticos que desenvolvi durante a residência tecnológica EmbarcaTech, cobrindo da linguagem C básica até firmware para Raspberry Pi Pico W com Wi-Fi, MQTT, display OLED e matriz de LEDs.
 
+<img src="docs/visao-geral.png" alt="Trilha de aprendizagem do repositório EmbarcaTech" width="820">
+
 ### Conteúdo
 
 | Pasta ou arquivo | Assunto |
